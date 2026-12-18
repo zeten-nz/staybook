@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To‘lov — StayBook</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/script.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="index.html"> StayBook</a
+        ><button class="menu" aria-label="Menyu" aria-expanded="false">☰</button>
+        <nav aria-label="Asosiy navigatsiya">
+          <a href="index.html">Bosh sahifa</a
+          ><a href="hotels.html">Mehmonxonalar</a
+          ><a href="about.html">Biz haqimizda</a
+          ><a href="contact.html">Aloqa</a>
+        </nav>
+        <a href="favorites.html" aria-label="Sevimlilar">♡</a
+        ><a class="btn" href="login.html">Kirish</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap section">
+        <div class="page-heading">
+          <h1>To‘lov ma’lumotlari</h1>
+          <p>To‘lov turini tanlang va broningizni tasdiqlang.</p>
+        </div>
+        <div class="listing reverse">
+          <div>
+            <form class="panel form" data-form="payment">
+              <div class="form-heading">
+                <h2>To‘lov usuli</h2>
+                <p>Bu demo versiya — haqiqiy karta ma’lumotlari talab qilinmaydi.</p>
+              </div>
+              <div class="payment-options">
+                <label class="payment-option"><input type="radio" name="method" value="Demo karta" checked /> Demo karta</label>
+                <label class="payment-option"><input type="radio" name="method" value="Mehmonxonada to‘lash" /> Mehmonxonada to‘lash</label>
+              </div>
+              <p class="secure-note">Xavfsizlik: to‘lov ma’lumotlari saqlanmaydi.</p>
+              <button class="btn">Bronni tasdiqlash</button>
+              <p class="status" role="status"></p>
+            </form>
+          </div>
+          <aside class="panel booking-summary" id="order" aria-live="polite"></aside>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap grid four">
+        <div>
+          <h3>StayBook</h3>
+          <p>Sayohatingiz uchun qulay mehmonxonalarni toping.</p>
+        </div>
+        <div>
+          <h4>Sahifalar</h4>
+          <a href="index.html">Bosh sahifa</a
+          ><a href="hotels.html">Mehmonxonalar</a>
+        </div>
+        <div>
+          <h4>Yordam</h4>
+          <a href="about.html">Biz haqimizda</a
+          ><a href="contact.html">Bog‘lanish</a>
+        </div>
+        <div>
+          <h4>Shaxsiy kabinet</h4>
+          <a href="profile.html">Profil</a
+          ><a href="bookings.html">Mening bronlarim</a>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2026 StayBook</div>
+    </footer>
+  </body>
+</html>

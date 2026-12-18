@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin panel — StayBook</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/admin.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="index.html">StayBook</a
+        ><button class="menu" aria-label="Menyu" aria-expanded="false">☰</button>
+        <nav aria-label="Asosiy navigatsiya">
+          <a href="index.html">Bosh sahifa</a
+          ><a href="hotels.html">Mehmonxonalar</a
+          ><a href="about.html">Biz haqimizda</a
+          ><a href="contact.html">Aloqa</a>
+        </nav>
+        <a href="favorites.html" aria-label="Sevimlilar">♡</a
+        ><a class="btn" href="login.html">Kirish</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap section">
+        <div class="page-heading compact">
+          <h1>Admin panel</h1>
+          <p>Mehmonxonalar, foydalanuvchilar, bronlar va aloqa xabarlari.</p>
+        </div>
+
+        <h2>Mehmonxona qo‘shish</h2>
+        <form class="panel form" id="hotel-form">
+          <div class="form-grid">
+            <label>Nomi<input name="name" required /></label
+            ><label>Shahar<input name="city" required /></label
+            ><label
+              >Turi<select name="type">
+                <option>Mehmonxona</option>
+                <option>Apartament</option>
+                <option>Hostel</option>
+                <option>Resort</option>
+              </select></label
+            ><label>Narx (so‘m / kecha)<input name="price" type="number" min="0" required /></label
+            ><label>Reyting<input name="rating" type="number" step="0.1" min="1" max="5" value="4.5" required /></label
+            ><label>Rasm yo‘li<input name="image" placeholder="assets/images/hotel1.jpg" /></label>
+          </div>
+          <button class="btn">Qo‘shish</button>
+          <p class="status" role="status"></p>
+        </form>
+
+        <h2 style="margin-top: 32px">Mehmonxonalar</h2>
+        <div class="admin-scroll panel"><table class="admin-table" id="hotels-table"></table></div>
+
+        <h2>Foydalanuvchilar</h2>
+        <div class="admin-scroll panel"><table class="admin-table" id="users-table"></table></div>
+
+        <h2>Bronlar</h2>
+        <div class="admin-scroll panel"><table class="admin-table" id="bookings-table"></table></div>
+
+        <h2>Aloqa xabarlari</h2>
+        <div class="admin-scroll panel"><table class="admin-table" id="reports-table"></table></div>
+      </section>
+    </main>
+  </body>
+</html>
