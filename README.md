@@ -37,7 +37,7 @@ Mehmonxona bron qilish sayti. Front: HTML/CSS/JS. Backend: PHP. Baza: MySQL.
 ## Muammo bo'lsa
 | Muammo | Yechim |
 |---|---|
-| MySQL Start bo'lmaydi: "port 3306 in use" | Kompyuterda boshqa MySQL ishlayapti. XAMPP'da MySQL → **Config** → `my.ini` da ikkala `port=3306` ni `port=3307` qiling, `phpMyAdmin\config.inc.php` ga `$cfg['Servers'][$i]['port'] = '3307';` qo'shing, `db.php` da ham `port=3307` qiling. |
+| MySQL Start bo'lmaydi: "port 3306 in use" | Kompyuterda boshqa MySQL ishlayapti. XAMPP'da MySQL → **Config** → `my.ini` da ikkala `port=3306` ni `port=3307` qiling, `phpMyAdmin\config.inc.php` ga `$cfg['Servers'][$i]['port'] = '3307';` qo'shing. `db.php` 3307 ni o'zi topadi. |
 | Apache Start bo'lmaydi: "port 80 in use" | Skype/IIS kabi dastur 80-portni band qilgan. Uni yoping yoki Apache → Config → `httpd.conf` da `Listen 80` ni `Listen 8080` qiling va `http://localhost:8080/staybook/` ni oching. |
 | Sahifada mehmonxonalar chiqmaydi | `database.sql` import qilinmagan yoki MySQL o'chiq. |
 | "Bu email bilan ro'yxatdan o'tilgan" | Boshqa email bilan ro'yxatdan o'ting. |
@@ -46,7 +46,7 @@ Mehmonxona bron qilish sayti. Front: HTML/CSS/JS. Backend: PHP. Baza: MySQL.
 | Fayl | Nima qiladi |
 |---|---|
 | `database.sql` | Jadvallar: users, hotels, bookings, reports + 6 ta mehmonxona |
-| `db.php` | MySQL ga ulanish (port 3306, login `root`, parol bo'sh) |
+| `db.php` | MySQL ga ulanish (avval 3306, bo'lmasa 3307 port; login `root`, parol bo'sh) |
 | `api.php` | Butun backend: `api.php?action=...` |
 | `js/script.js` | Sayt fronti, `api()` orqali backendga murojaat qiladi |
 | `admin.html`, `js/admin.js` | Admin panel |

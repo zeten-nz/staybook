@@ -7,15 +7,24 @@ const params = new URLSearchParams(location.search);
 
 // Backendga so'rov: api("hotels") yoki api("login", {email, password})
 export async function api(action, data) {
-  const res = await fetch(
-    "api.php?action=" + action,
-    data ? { method: "POST", body: JSON.stringify(data) } : undefined,
-  );
-  return res.json();
+  try {
+    const res = await fetch(
+      "api.php?action=" + action,
+      data ? { method: "POST", body: JSON.stringify(data) } : undefined,
+    );
+    return await res.json();
+  } catch {
+    // Server yo'q yoki PHP xato berdi: sahifa qotib qolmasin
+    return { error: "Server bilan aloqa yo‘q. Saytni http://localhost/staybook/ orqali oching." };
+  }
 }
 
 // Mehmonxonalar bazadan olinadi
-const hotels = (await api("hotels")).map((h) => ({
+const hotelList = await api("hotels");
+
+if (hotelList.error) alert(hotelList.error);
+
+const hotels = (Array.isArray(hotelList) ? hotelList : []).map((h) => ({
   ...h,
   id: Number(h.id),
   price: Number(h.price),
@@ -23,7 +32,8 @@ const hotels = (await api("hotels")).map((h) => ({
 }));
 
 // Tizimga kirgan user (yoki null)
-const user = await api("me");
+const me = await api("me");
+const user = me && !me.error ? me : null;
 
 const get = (k, d) => {
   try {
